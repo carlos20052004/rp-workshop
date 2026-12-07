@@ -90,14 +90,15 @@ tu propia copia si los necesitas.
 ## Datos de prueba
 
 El archivo `public/datos-prueba.json` contiene 6 clientes y 9 hojas de reparación de ejemplo,
-con los tres estados y fechas repartidas. Para cargarlo:
+con los tres estados y fechas repartidas.
 
-1. Descarga el archivo:
-   **https://carlos20052004.github.io/rp-workshop/datos-prueba.json**
-   (si trabajas en local, está en `public/datos-prueba.json`).
-2. En la app, entra en **Copias → Restaurar copia** y selecciona ese archivo.
+La forma más rápida de cargarlos es entrar en **Copias → Cargar datos de ejemplo** y confirmar.
 
-Restaurar reemplaza los datos actuales: haz antes una copia si tienes datos reales.
+También puedes descargar el archivo
+(**https://carlos20052004.github.io/rp-workshop/datos-prueba.json**, o en local
+`public/datos-prueba.json`) y restaurarlo desde **Copias → Restaurar copia**.
+
+En ambos casos se reemplazan los datos actuales: haz antes una copia si tienes datos reales.
 
 ## Publicar en GitHub Pages
 

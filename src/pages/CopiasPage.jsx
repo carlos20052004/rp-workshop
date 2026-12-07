@@ -15,6 +15,8 @@ export default function CopiasPage() {
   const toast = useToast()
   const fileRef = useRef(null)
   const [pending, setPending] = useState(null)
+  const [demoPending, setDemoPending] = useState(null)
+  const [loadingDemo, setLoadingDemo] = useState(false)
 
   const handleFile = async (event) => {
     const file = event.target.files?.[0]
@@ -34,6 +36,26 @@ export default function CopiasPage() {
     replaceDB(pending.data)
     toast('Copia de seguridad restaurada')
     setPending(null)
+  }
+
+  const loadDemo = async () => {
+    setLoadingDemo(true)
+    try {
+      const response = await fetch('./datos-prueba.json', { cache: 'no-store' })
+      if (!response.ok) throw new Error('No se pudieron cargar los datos de ejemplo.')
+      setDemoPending(parseImportedDB(await response.text()))
+    } catch (error) {
+      toast(error.message || 'No se pudieron cargar los datos de ejemplo.', 'error')
+    } finally {
+      setLoadingDemo(false)
+    }
+  }
+
+  const confirmDemo = () => {
+    if (!demoPending) return
+    replaceDB(demoPending)
+    toast('Datos de ejemplo cargados')
+    setDemoPending(null)
   }
 
   const downloadFull = () => {
@@ -115,6 +137,31 @@ export default function CopiasPage() {
         </p>
       </section>
 
+      <section className="card backup-card demo-card">
+        <div className="backup-head">
+          <div className="backup-icon">
+            <Icon name="file" size={20} />
+          </div>
+          <div>
+            <h2>Datos de ejemplo</h2>
+            <p>
+              6 clientes y 9 reparaciones con los tres estados, para probar la app completa.
+              Reemplazan los datos actuales.
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          className="btn btn-ghost btn-block"
+          onClick={loadDemo}
+          disabled={loadingDemo}
+          aria-busy={loadingDemo}
+        >
+          <Icon name="download" size={16} />
+          {loadingDemo ? 'Cargando…' : 'Cargar datos de ejemplo'}
+        </button>
+      </section>
+
       <div className="copias-grid">
         <section className="card copia-card">
           <div className="copia-head">
@@ -184,6 +231,29 @@ export default function CopiasPage() {
           </p>
         </div>
       </section>
+
+      {demoPending ? (
+        <ConfirmDialog
+          title="Cargar datos de ejemplo"
+          confirmLabel="Cargar datos"
+          danger
+          onConfirm={confirmDemo}
+          onClose={() => setDemoPending(null)}
+        >
+          <p>Se van a cargar datos de prueba en este dispositivo:</p>
+          <div className="import-summary">
+            <span>
+              <strong>{demoPending.clientes.length}</strong> clientes
+            </span>
+            <span>
+              <strong>{demoPending.reparaciones.length}</strong> reparaciones
+            </span>
+          </div>
+          <p className="hint">
+            Se reemplazan todos los datos actuales. Descarga antes una copia si los necesitas.
+          </p>
+        </ConfirmDialog>
+      ) : null}
 
       {pending ? (
         <ConfirmDialog

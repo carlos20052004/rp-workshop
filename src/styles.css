@@ -1682,6 +1682,19 @@ input[type='date']::-webkit-calendar-picker-indicator {
   padding: 18px;
 }
 
+.demo-card {
+  margin-top: 12px;
+  border-style: dashed;
+  border-color: #35353d;
+}
+.demo-card .backup-icon {
+  background: rgba(255, 255, 255, 0.06);
+  color: #d8d8de;
+}
+.demo-card .btn {
+  width: 100%;
+}
+
 .copia-stats {
   display: flex;
   flex-wrap: wrap;
