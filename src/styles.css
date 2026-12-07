@@ -1270,6 +1270,46 @@ input[type='date']::-webkit-calendar-picker-indicator {
 .filters .search {
   margin: 0;
 }
+.status-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.status-chip {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 11px;
+  border: 1px solid #2e2e34;
+  border-radius: 999px;
+  background: #17171a;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.status-chip:hover {
+  border-color: #3c3c44;
+  color: #e8e8ec;
+}
+.status-chip.active,
+.status-chip[aria-pressed='true'] {
+  border-color: rgba(225, 6, 0, 0.5);
+  background: rgba(225, 6, 0, 0.14);
+  color: #fff;
+}
+.status-chip:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+.status-chip .status-dot {
+  width: 7px;
+  height: 7px;
+}
 .date-range {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

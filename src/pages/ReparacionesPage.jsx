@@ -6,6 +6,7 @@ import StatusBadge from '../components/StatusBadge'
 import { Icon } from '../components/icons'
 import { useToast } from '../components/Toast'
 import { useData } from '../context/DataContext'
+import { ESTADOS, normalizeEstado } from '../lib/estado'
 import {
   dateBadge,
   formatDate,
@@ -25,6 +26,7 @@ export default function ReparacionesPage({ params }) {
   const [query, setQuery] = useState('')
   const [desde, setDesde] = useState('')
   const [hasta, setHasta] = useState('')
+  const [estadoFiltro, setEstadoFiltro] = useState('')
   const [sort, setSort] = useState('recientes')
   const [toDelete, setToDelete] = useState(null)
   const [editing, setEditing] = useState(null)
@@ -57,7 +59,9 @@ export default function ReparacionesPage({ params }) {
           (plate && plateKey(reparacion.matricula).includes(plate))
         const dateMatches =
           (!desde || reparacion.fecha >= desde) && (!hasta || reparacion.fecha <= hasta)
-        return textMatches && dateMatches
+        const estadoMatches =
+          !estadoFiltro || normalizeEstado(reparacion.estado) === estadoFiltro
+        return textMatches && dateMatches && estadoMatches
       })
       .sort((a, b) => {
         const comparison =
@@ -65,19 +69,20 @@ export default function ReparacionesPage({ params }) {
           String(b.creadoEn || '').localeCompare(String(a.creadoEn || ''))
         return sort === 'antiguas' ? -comparison : comparison
       })
-  }, [reparaciones, query, desde, hasta, sort])
+  }, [reparaciones, query, desde, hasta, estadoFiltro, sort])
 
   const filteredTotal = useMemo(
     () => round2(filtered.reduce((total, reparacion) => total + (Number(reparacion.total) || 0), 0)),
     [filtered],
   )
 
-  const hasFilters = Boolean(query.trim() || desde || hasta)
+  const hasFilters = Boolean(query.trim() || desde || hasta || estadoFiltro)
 
   const clearFilters = () => {
     setQuery('')
     setDesde('')
     setHasta('')
+    setEstadoFiltro('')
   }
 
   const confirmDelete = () => {
@@ -94,6 +99,7 @@ export default function ReparacionesPage({ params }) {
     setQuery('')
     setDesde('')
     setHasta('')
+    setEstadoFiltro('')
     setSort('recientes')
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -173,6 +179,32 @@ export default function ReparacionesPage({ params }) {
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
               />
+            </div>
+
+            <div className="status-filter" role="group" aria-label="Filtrar por estado">
+              <button
+                type="button"
+                className={`status-chip${estadoFiltro === '' ? ' active' : ''}`}
+                aria-pressed={estadoFiltro === ''}
+                onClick={() => setEstadoFiltro('')}
+              >
+                Todas
+              </button>
+              {ESTADOS.map((opcion) => (
+                <button
+                  key={opcion.value}
+                  type="button"
+                  className={`status-chip${estadoFiltro === opcion.value ? ' active' : ''}`}
+                  aria-pressed={estadoFiltro === opcion.value}
+                  onClick={() => setEstadoFiltro(opcion.value)}
+                >
+                  <span
+                    className={`status-dot status-dot-${opcion.value}`}
+                    aria-hidden="true"
+                  />
+                  {opcion.label}
+                </button>
+              ))}
             </div>
 
             <div className="date-range">
