@@ -21,8 +21,9 @@ export default function HomePage({ params }) {
           <p className="eyebrow center">
             <span className="eyebrow-line" />
             RP Workshop · Taller
+            <span className="eyebrow-line" />
           </p>
-          <h1>Tu taller de confianza.</h1>
+          <h1>Tu taller de confianza</h1>
           <p className="landing-sub">
             Gestiona todo tu taller en un solo sitio.
           </p>
@@ -39,7 +40,7 @@ export default function HomePage({ params }) {
             </span>
             <span className="landing-btn-text">
               <strong>Hojas de reparación</strong>
-              <small>Historial, búsqueda y nueva hoja</small>
+              {/* <small>Historial, búsqueda y nueva hoja</small> */}
             </span>
             {/* <Icon name="chevronDown" size={18} className="landing-chevron" /> */}
           </button>

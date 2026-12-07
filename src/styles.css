@@ -336,6 +336,7 @@ svg {
 }
 
 .landing-actions {
+  opacity: 80%;
   display: flex;
   flex-direction: column;
   gap: 10px;
