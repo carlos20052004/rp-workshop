@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import ConfirmDialog from '../components/ConfirmDialog'
 import Modal from '../components/Modal'
 import RepairForm from '../components/RepairForm'
@@ -18,8 +18,8 @@ import {
 } from '../lib/format'
 import { downloadRepairPDF } from '../lib/pdf'
 
-export default function ReparacionesPage() {
-  const { reparaciones, clientes, updateReparacion, deleteReparacion } = useData()
+export default function ReparacionesPage({ params }) {
+  const { reparaciones, clientes, addReparacion, updateReparacion, deleteReparacion } = useData()
   const toast = useToast()
   const [query, setQuery] = useState('')
   const [desde, setDesde] = useState('')
@@ -27,7 +27,22 @@ export default function ReparacionesPage() {
   const [sort, setSort] = useState('recientes')
   const [toDelete, setToDelete] = useState(null)
   const [editing, setEditing] = useState(null)
+  const [creating, setCreating] = useState(null)
   const [pdfId, setPdfId] = useState('')
+  const requestKey = params?.toString() || ''
+
+  // Si venimos de crear un cliente desde el formulario, abrimos la nueva hoja.
+  useEffect(() => {
+    if (!params) return
+    if (params.get('crear') !== '1' && params.get('nuevo') !== '1') return
+    setCreating({ clienteId: params.get('cliente') || '' })
+    window.history.replaceState(
+      null,
+      '',
+      `${window.location.pathname}${window.location.search}#/reparaciones`,
+    )
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [requestKey])
 
   const filtered = useMemo(() => {
     const text = normalizeText(query)
@@ -71,6 +86,17 @@ export default function ReparacionesPage() {
     setToDelete(null)
   }
 
+  const handleCreateSaved = (data) => {
+    addReparacion(data)
+    toast('Hoja de reparación guardada')
+    setCreating(null)
+    setQuery('')
+    setDesde('')
+    setHasta('')
+    setSort('recientes')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
   const handleEditSaved = (data) => {
     if (!editing) return
     updateReparacion(editing.id, data)
@@ -107,6 +133,14 @@ export default function ReparacionesPage() {
             {reparaciones.length === 1 ? 'hoja registrada' : 'hojas registradas'}
           </p>
         </div>
+        <button
+          type="button"
+          className="btn btn-primary btn-sm"
+          onClick={() => setCreating({ clienteId: '' })}
+        >
+          <Icon name="plus" size={16} />
+          Nueva hoja
+        </button>
       </div>
 
       {reparaciones.length === 0 ? (
@@ -115,11 +149,15 @@ export default function ReparacionesPage() {
             <Icon name="clipboard" size={24} />
           </div>
           <h2>Sin hojas todavía</h2>
-          <p>Las hojas de reparación que guardes desde el inicio aparecerán aquí.</p>
-          <a className="btn btn-primary" href="#/">
+          <p>Crea la primera hoja de reparación para empezar el historial.</p>
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={() => setCreating({ clienteId: '' })}
+          >
             <Icon name="plus" size={17} />
             Crear la primera hoja
-          </a>
+          </button>
         </div>
       ) : (
         <>
@@ -218,6 +256,17 @@ export default function ReparacionesPage() {
           )}
         </>
       )}
+
+      {creating ? (
+        <Modal title="Nueva hoja de reparación" onClose={() => setCreating(null)}>
+          <RepairForm
+            initialClienteId={creating.clienteId}
+            compact
+            onCancel={() => setCreating(null)}
+            onSaved={handleCreateSaved}
+          />
+        </Modal>
+      ) : null}
 
       {editing ? (
         <Modal title="Editar hoja de reparación" onClose={() => setEditing(null)}>

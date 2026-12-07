@@ -31,11 +31,15 @@ function Shell() {
 
       <Header path={path} />
 
-      <main id="main" className="app-main" tabIndex={-1}>
+      <main
+        id="main"
+        className={`app-main${path === '/' ? ' app-main-home' : ''}`}
+        tabIndex={-1}
+      >
         {path === '/clientes' ? (
           <ClientesPage params={params} />
         ) : path === '/reparaciones' ? (
-          <ReparacionesPage />
+          <ReparacionesPage params={params} />
         ) : path === '/copias' ? (
           <CopiasPage />
         ) : (
@@ -43,10 +47,12 @@ function Shell() {
         )}
       </main>
 
-      <footer className="app-footer">
-        <span>RP Workshop · Taller</span>
-        <span>Datos guardados en este dispositivo</span>
-      </footer>
+      {path === '/' ? null : (
+        <footer className="app-footer">
+          <span>RP Workshop · Taller</span>
+          <span>Datos guardados en este dispositivo</span>
+        </footer>
+      )}
     </div>
   )
 }

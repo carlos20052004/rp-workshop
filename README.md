@@ -6,8 +6,8 @@ navegador (no necesita servidor ni base de datos).
 
 ## Qué incluye
 
-- **Inicio**: formulario de hoja de reparación listo para usar, con guardado y descarga
-  directa en PDF.
+- **Inicio**: portada con la foto del taller y tres accesos (Hojas de reparación, Clientes y
+  Copias). Al pulsar el logo también se vuelve aquí.
 - **Clientes**: alta, edición, búsqueda y borrado de clientes, con su historial.
 - **Reparaciones**: historial de hojas con búsqueda por cliente/matrícula, filtro por rango
   de fechas, orden por fecha, detalle completo de cada hoja (cliente, vehículo, materiales,
@@ -75,7 +75,8 @@ tu propia copia si los necesitas.
 ## Uso rápido
 
 1. En **Clientes**, crea el cliente con su matrícula, teléfono, bastidor, motor y kilómetros.
-2. En **Inicio**, empieza a escribir el nombre o la matrícula y elige el cliente.
+2. En **Reparaciones**, pulsa **Nueva hoja** (o **Crear la primera hoja** si el historial está
+   vacío) y empieza a escribir el nombre o la matrícula para elegir el cliente.
 3. Añade fecha, kilómetros y los materiales con sus precios. El total se calcula solo.
 4. Guarda la hoja o descárgala directamente en PDF. Si los kilómetros son mayores que los
    del cliente, se actualizan solos.
@@ -85,11 +86,17 @@ tu propia copia si los necesitas.
 
 ## Publicar en GitHub Pages
 
+La app ya está publicada en:
+
+**https://carlos20052004.github.io/rp-workshop/**
+
 El repositorio incluye un flujo de trabajo (`.github/workflows/deploy.yml`) que compila y
 publica la app automáticamente cada vez que se sube un cambio a `main`.
 
-1. Crea un repositorio en GitHub (puede ser público; Pages gratis requiere repo público, o
-   cuenta de pago si es privado).
+Para publicar el proyecto desde cero en otra cuenta:
+
+1. Crea un repositorio público en GitHub (Pages gratis requiere repo público, o cuenta de
+   pago si es privado).
 2. Sube el proyecto:
 
    ```bash

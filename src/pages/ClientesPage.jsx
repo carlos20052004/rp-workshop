@@ -79,9 +79,9 @@ export default function ClientesPage({ params }) {
     toast('Cliente creado')
     setFormOpen(false)
 
-    if (fromRef.current === 'inicio') {
+    if (fromRef.current === 'reparaciones' || fromRef.current === 'inicio') {
       fromRef.current = ''
-      navigate(`/?cliente=${created.id}`)
+      navigate(`/reparaciones?cliente=${created.id}&crear=1`)
     }
   }
 

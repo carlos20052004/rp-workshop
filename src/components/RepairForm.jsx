@@ -23,7 +23,7 @@ function newMaterialRow(descripcion = '', precio = '') {
 }
 
 function createClientHref({ nombre, matricula }) {
-  const params = new URLSearchParams({ nuevo: '1', from: 'inicio' })
+  const params = new URLSearchParams({ nuevo: '1', from: 'reparaciones' })
   if (nombre) params.set('nombre', nombre.trim())
   if (matricula) params.set('matricula', normalizePlate(matricula))
   return `#/clientes?${params.toString()}`
