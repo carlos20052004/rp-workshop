@@ -10,14 +10,17 @@ navegador (no necesita servidor ni base de datos).
   Copias). Al pulsar el logo también se vuelve aquí.
 - **Clientes**: alta, edición, búsqueda y borrado de clientes, con su historial.
 - **Reparaciones**: historial de hojas con búsqueda por cliente/matrícula, filtro por rango
-  de fechas, orden por fecha, detalle completo de cada hoja (cliente, vehículo, materiales,
-  total y fechas), edición y descarga en PDF.
+  de fechas, orden por fecha, detalle completo de cada hoja (cliente, vehículo, estado,
+  materiales, total y fechas), edición y descarga en PDF.
 - **Copias**: copia completa (clientes + reparaciones) para descargar y restaurar, además de
   descargas separadas de clientes o reparaciones en JSON.
 - **Autocompletado**: el cliente y la matrícula de una reparación solo se pueden elegir
   entre los clientes ya creados.
 - **Materiales**: lista de materiales/conceptos con precio y total calculado automáticamente
   (también se puede escribir el total a mano).
+- **Estado de la hoja**: cada reparación puede estar **pendiente** (luz naranja), **activa**
+  (luz verde) o **finalizada** (punto gris). Se elige al crear la hoja y se puede cambiar
+  desde **Editar**.
 - **PDF**: cada hoja se genera en el propio móvil con los datos del cliente, el vehículo,
   los materiales y el total, lista para enviar al cliente.
 
@@ -83,6 +86,18 @@ tu propia copia si los necesitas.
 5. Consulta todo en **Reparaciones**, con búsqueda, rango de fechas, orden por fecha, detalle
    completo, edición y descarga en PDF de cada hoja.
 6. Entra en **Copias** para descargar una copia de seguridad completa o restaurarla.
+
+## Datos de prueba
+
+El archivo `public/datos-prueba.json` contiene 6 clientes y 9 hojas de reparación de ejemplo,
+con los tres estados y fechas repartidas. Para cargarlo:
+
+1. Descarga el archivo:
+   **https://carlos20052004.github.io/rp-workshop/datos-prueba.json**
+   (si trabajas en local, está en `public/datos-prueba.json`).
+2. En la app, entra en **Copias → Restaurar copia** y selecciona ese archivo.
+
+Restaurar reemplaza los datos actuales: haz antes una copia si tienes datos reales.
 
 ## Publicar en GitHub Pages
 

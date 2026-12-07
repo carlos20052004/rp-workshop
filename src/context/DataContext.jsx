@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { normalizeEstado } from '../lib/estado'
 import { nextRepairCode, normalizePlate, round2, sumMaterials, uid } from '../lib/format'
 import { STORAGE_KEY, loadDB, sanitizeDB, saveDB } from '../lib/storage'
 
@@ -36,6 +37,7 @@ function cleanReparacion(data) {
     matricula: normalizePlate(data.matricula),
     kilometros: Number.isFinite(km) ? Math.round(km) : null,
     fecha: String(data.fecha ?? ''),
+    estado: normalizeEstado(data.estado),
     materiales,
     total: Number.isFinite(Number(data.total)) ? round2(Number(data.total)) : sumMaterials(materiales),
   }

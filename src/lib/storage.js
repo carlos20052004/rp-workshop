@@ -1,3 +1,4 @@
+import { normalizeEstado } from './estado'
 import { normalizePlate, round2, sumMaterials, todayISO, uid } from './format'
 
 export const STORAGE_KEY = 'rpworkshop.db.v1'
@@ -62,9 +63,11 @@ export function sanitizeDB(raw) {
         matricula: normalizePlate(reparacion.matricula),
         kilometros: numberOrNull(reparacion.kilometros),
         fecha: text(reparacion.fecha),
+        estado: normalizeEstado(reparacion.estado),
         materiales,
         total: Number.isFinite(total) ? round2(total) : sumMaterials(materiales),
         creadoEn: text(reparacion.creadoEn) || new Date().toISOString(),
+        editadoEn: text(reparacion.editadoEn),
       }
     })
     .filter((reparacion) => reparacion.fecha && reparacion.matricula)

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useData } from '../context/DataContext'
+import { DEFAULT_ESTADO, ESTADOS, normalizeEstado } from '../lib/estado'
 import {
   formatKm,
   formatMoney,
@@ -47,6 +48,9 @@ export default function RepairForm({
   const [matriculaQuery, setMatriculaQuery] = useState(initialCliente?.matricula ?? '')
   const [openCombo, setOpenCombo] = useState(null)
   const [fecha, setFecha] = useState(reparacion?.fecha || todayISO)
+  const [estado, setEstado] = useState(() =>
+    normalizeEstado(reparacion?.estado ?? DEFAULT_ESTADO),
+  )
   const [km, setKm] = useState(() => {
     if (reparacion?.kilometros !== null && reparacion?.kilometros !== undefined) {
       return String(reparacion.kilometros)
@@ -266,6 +270,7 @@ export default function RepairForm({
       matricula: selectedClient.matricula,
       kilometros: Math.round(Number(km)),
       fecha,
+      estado,
       materiales: filledMaterials.map((material) => ({
         descripcion: material.descripcion.trim(),
         precio: round2(parseMoney(material.precio)),
@@ -582,6 +587,26 @@ export default function RepairForm({
               setKm(event.target.value.replace(/\D/g, ''))
             }}
           />
+        </div>
+
+        <div className="field">
+          <label htmlFor="reparacion-estado">Estado</label>
+          <div className="select-estado">
+            <span className={`status-dot status-dot-${estado}`} aria-hidden="true" />
+            <select
+              id="reparacion-estado"
+              className="input"
+              value={estado}
+              onChange={(event) => setEstado(normalizeEstado(event.target.value))}
+            >
+              {ESTADOS.map((opcion) => (
+                <option key={opcion.value} value={opcion.value}>
+                  {opcion.label}
+                </option>
+              ))}
+            </select>
+          </div>
+          <p className="hint">Puedes cambiarlo ahora o al editar la hoja.</p>
         </div>
       </div>
 

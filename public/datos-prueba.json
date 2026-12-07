@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "generadoEn": "2026-12-07T12:00:00.000Z",
+  "clientes": [
+    {
+      "id": "cli_juan",
+      "nombre": "Juan Pérez",
+      "matricula": "1234 ABC",
+      "telefono": "600 123 456",
+      "bastidor": "WVWZZZ1KZAW123456",
+      "codigoMotor": "BKD",
+      "potencia": "140 CV",
+      "kilometros": 186500,
+      "creadoEn": "2026-09-18T08:30:00.000Z"
+    },
+    {
+      "id": "cli_ana",
+      "nombre": "Ana López",
+      "matricula": "5678 DEF",
+      "telefono": "611 222 333",
+      "bastidor": "VF1ABC12345678901",
+      "codigoMotor": "K9K",
+      "potencia": "90 CV",
+      "kilometros": 104200,
+      "creadoEn": "2026-09-25T10:15:00.000Z"
+    },
+    {
+      "id": "cli_miguel",
+      "nombre": "Miguel Sánchez",
+      "matricula": "2468 GHJ",
+      "telefono": "622 333 444",
+      "bastidor": "WBA8E9G50GNT12345",
+      "codigoMotor": "N47D20",
+      "potencia": "190 CV",
+      "kilometros": 231800,
+      "creadoEn": "2026-10-01T09:05:00.000Z"
+    },
+    {
+      "id": "cli_lucia",
+      "nombre": "Lucía Fernández",
+      "matricula": "1357 KLM",
+      "telefono": "633 444 555",
+      "bastidor": "ZFA31200000123456",
+      "codigoMotor": "199A9000",
+      "potencia": "95 CV",
+      "kilometros": 78200,
+      "creadoEn": "2026-10-20T11:40:00.000Z"
+    },
+    {
+      "id": "cli_david",
+      "nombre": "David Romero",
+      "matricula": "9753 NPQ",
+      "telefono": "644 555 666",
+      "bastidor": "WV1ZZZ7HZJH123456",
+      "codigoMotor": "CXEB",
+      "potencia": "150 CV",
+      "kilometros": 158400,
+      "creadoEn": "2026-11-04T16:20:00.000Z"
+    },
+    {
+      "id": "cli_maria",
+      "nombre": "María Torres",
+      "matricula": "8642 RST",
+      "telefono": "655 666 777",
+      "bastidor": "JTDKB20U803123456",
+      "codigoMotor": "1ND",
+      "potencia": "68 CV",
+      "kilometros": 96500,
+      "creadoEn": "2026-11-12T12:10:00.000Z"
+    }
+  ],
+  "reparaciones": [
+    {
+      "id": "rep_0001",
+      "codigo": "RP-0001",
+      "clienteId": "cli_juan",
+      "clienteNombre": "Juan Pérez",
+      "matricula": "1234 ABC",
+      "kilometros": 182300,
+      "fecha": "2026-10-02",
+      "estado": "finalizado",
+      "materiales": [
+        { "descripcion": "Pastillas de freno delanteras", "precio": 95 },
+        { "descripcion": "Discos de freno delanteros", "precio": 180 },
+        { "descripcion": "Líquido de frenos DOT4", "precio": 18 },
+        { "descripcion": "Mano de obra", "precio": 70 }
+      ],
+      "total": 363,
+      "creadoEn": "2026-10-02T09:10:00.000Z",
+      "editadoEn": ""
+    },
+    {
+      "id": "rep_0002",
+      "codigo": "RP-0002",
+      "clienteId": "cli_ana",
+      "clienteNombre": "Ana López",
+      "matricula": "5678 DEF",
+      "kilometros": 101500,
+      "fecha": "2026-10-15",
+      "estado": "finalizado",
+      "materiales": [
+        { "descripcion": "Batería 12V 70Ah", "precio": 120 },
+        { "descripcion": "Mano de obra", "precio": 25 }
+      ],
+      "total": 145,
+      "creadoEn": "2026-10-15T10:35:00.000Z",
+      "editadoEn": ""
+    },
+    {
+      "id": "rep_0003",
+      "codigo": "RP-0003",
+      "clienteId": "cli_miguel",
+      "clienteNombre": "Miguel Sánchez",
+      "matricula": "2468 GHJ",
+      "kilometros": 228900,
+      "fecha": "2026-10-28",
+      "estado": "finalizado",
+      "materiales": [
+        { "descripcion": "Diagnóstico electrónico", "precio": 45 },
+        { "descripcion": "Sensor de aparcamiento trasero", "precio": 85 },
+        { "descripcion": "Mano de obra", "precio": 60 }
+      ],
+      "total": 190,
+      "creadoEn": "2026-10-28T08:55:00.000Z",
+      "editadoEn": ""
+    },
+    {
+      "id": "rep_0004",
+      "codigo": "RP-0004",
+      "clienteId": "cli_lucia",
+      "clienteNombre": "Lucía Fernández",
+      "matricula": "1357 KLM",
+      "kilometros": 76400,
+      "fecha": "2026-11-05",
+      "estado": "pendiente",
+      "materiales": [
+        { "descripcion": "Neumáticos delanteros (2 uds.)", "precio": 240 },
+        { "descripcion": "Alineado de dirección", "precio": 50 }
+      ],
+      "total": 290,
+      "creadoEn": "2026-11-05T17:05:00.000Z",
+      "editadoEn": ""
+    },
+    {
+      "id": "rep_0005",
+      "codigo": "RP-0005",
+      "clienteId": "cli_david",
+      "clienteNombre": "David Romero",
+      "matricula": "9753 NPQ",
+      "kilometros": 154300,
+      "fecha": "2026-11-12",
+      "estado": "activo",
+      "materiales": [
+        { "descripcion": "Amortiguadores traseros (2 uds.)", "precio": 320 },
+        { "descripcion": "Mano de obra", "precio": 150 }
+      ],
+      "total": 470,
+      "creadoEn": "2026-11-12T09:25:00.000Z",
+      "editadoEn": "2026-11-14T08:40:00.000Z"
+    },
+    {
+      "id": "rep_0006",
+      "codigo": "RP-0006",
+      "clienteId": "cli_juan",
+      "clienteNombre": "Juan Pérez",
+      "matricula": "1234 ABC",
+      "kilometros": 184900,
+      "fecha": "2026-11-19",
+      "estado": "activo",
+      "materiales": [
+        { "descripcion": "Kit de distribución", "precio": 210 },
+        { "descripcion": "Bomba de agua", "precio": 95 },
+        { "descripcion": "Mano de obra", "precio": 180 }
+      ],
+      "total": 485,
+      "creadoEn": "2026-11-19T11:00:00.000Z",
+      "editadoEn": ""
+    },
+    {
+      "id": "rep_0007",
+      "codigo": "RP-0007",
+      "clienteId": "cli_maria",
+      "clienteNombre": "María Torres",
+      "matricula": "8642 RST",
+      "kilometros": 95800,
+      "fecha": "2026-11-24",
+      "estado": "finalizado",
+      "materiales": [
+        { "descripcion": "Revisión pre-ITV", "precio": 40 },
+        { "descripcion": "Escobillas limpiaparabrisas", "precio": 24 },
+        { "descripcion": "Mano de obra", "precio": 20 }
+      ],
+      "total": 84,
+      "creadoEn": "2026-11-24T09:45:00.000Z",
+      "editadoEn": ""
+    },
+    {
+      "id": "rep_0008",
+      "codigo": "RP-0008",
+      "clienteId": "cli_ana",
+      "clienteNombre": "Ana López",
+      "matricula": "5678 DEF",
+      "kilometros": 103300,
+      "fecha": "2026-12-01",
+      "estado": "pendiente",
+      "materiales": [
+        { "descripcion": "Manguito de refrigerante", "precio": 65 },
+        { "descripcion": "Mano de obra", "precio": 90 }
+      ],
+      "total": 155,
+      "creadoEn": "2026-12-01T10:20:00.000Z",
+      "editadoEn": ""
+    },
+    {
+      "id": "rep_0009",
+      "codigo": "RP-0009",
+      "clienteId": "cli_miguel",
+      "clienteNombre": "Miguel Sánchez",
+      "matricula": "2468 GHJ",
+      "kilometros": 231500,
+      "fecha": "2026-12-07",
+      "estado": "activo",
+      "materiales": [
+        { "descripcion": "Diagnóstico de testigo motor", "precio": 45 },
+        { "descripcion": "Mano de obra", "precio": 30 }
+      ],
+      "total": 75,
+      "creadoEn": "2026-12-07T08:15:00.000Z",
+      "editadoEn": ""
+    }
+  ]
+}

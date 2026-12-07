@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import ConfirmDialog from '../components/ConfirmDialog'
 import Modal from '../components/Modal'
 import RepairForm from '../components/RepairForm'
+import StatusBadge from '../components/StatusBadge'
 import { Icon } from '../components/icons'
 import { useToast } from '../components/Toast'
 import { useData } from '../context/DataContext'
@@ -316,6 +317,7 @@ function RepairCard({ reparacion, cliente, onEdit, onDelete, onDownload, downloa
         <div className="repair-main">
           <h2>{reparacion.clienteNombre || 'Cliente'}</h2>
           <div className="repair-sub">
+            <StatusBadge estado={reparacion.estado} />
             <span className="plate plate-sm">{reparacion.matricula}</span>
             <span>{formatDate(reparacion.fecha)}</span>
             <span>{formatKm(reparacion.kilometros)}</span>
@@ -345,6 +347,12 @@ function RepairCard({ reparacion, cliente, onEdit, onDelete, onDownload, downloa
           <div>
             <dt>Registrada</dt>
             <dd>{formatDateTime(reparacion.creadoEn)}</dd>
+          </div>
+          <div>
+            <dt>Estado</dt>
+            <dd>
+              <StatusBadge estado={reparacion.estado} />
+            </dd>
           </div>
         </dl>
 
